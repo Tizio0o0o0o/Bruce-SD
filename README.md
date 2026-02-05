@@ -22,7 +22,7 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 2. Update portals: `git archive upstream-main/main:sd_files/portals | tar -x -C BruceEvilPortals`
 3. Update esp32 navigator: `git archive upstream-main/main sd_files/esp32_serial_navigator.html | tar -x --strip-components=1 -C .`
 4. Update NFC: `git archive upstream-main/main:sd_files/nfc | tar -x -C BruceRFID`
-5. Update IR (skip extras): `git archive upstream-ir/main --exclude=_Converted/** --exclude=.github/** --exclude=README.md --exclude=LICENSE | tar -x -C BruceIR` (adjust branch if needed)
+5. Update IR (skip extras): `git archive upstream-ir/main | tar -x --exclude=_Converted_ --exclude=.github --exclude=README.md --exclude=LICENSE -C BruceIR` (adjust branch if needed)
 6. Update subghz: `git archive upstream-subghz/main:subghz | tar -x -C BruceSubghz`
 7. Review: `git status` then `git diff` if desired.
 8. Commit locally: `git add ...` then `git commit -m "Sync from upstreams"`.
@@ -32,6 +32,7 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 
 - Branch names: if upstream uses a different branch than `main`, swap it in the commands.
 - Secrets: `.gitignore` should exclude `BruceEvilCreds`, configs, and any sensitive files. Do not push secrets to any public remote.
+- Excluding extras for IR is done during `tar` extraction for best compatibility on Windows Git.
 
 ## Copy to SD card
 
