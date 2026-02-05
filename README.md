@@ -54,4 +54,4 @@ This appends only missing entries (with a one-time tag) and deletes the BruceIR 
 
 ## Copy to SD card
 
-After syncing and committing, copy the repo contents to the SD card (excluding unuseful files and folders like `.git`, `.gitignore`, `.gitattributes`, `esp32_serial_navigator.html`, `LICENSE`, `README.md`).
+After syncing and committing, copy the repo contents to the SD card (excluding unuseful files and folders like `.git`, `.github`, `.gitignore`, `.gitattributes`, `esp32_serial_navigator.html`, `LICENSE`, `README.md`).
