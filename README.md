@@ -22,7 +22,7 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 2. Update portals: `git archive upstream-main/main:sd_files/portals | tar -x -C BruceEvilPortals`
 3. Update esp32 navigator: `git archive upstream-main/main sd_files/esp32_serial_navigator.html | tar -x -C .`
 4. Update NFC: `git archive upstream-main/main:sd_files/nfc | tar -x -C BruceRFID`
-5. Update IR: `git archive upstream-ir/main | tar -x -C BruceIR` (adjust branch if needed)
+5. Update IR (skip extras): `git archive upstream-ir/main --exclude=_Converted/** --exclude=.github/** --exclude=README.md --exclude=LICENSE | tar -x -C BruceIR` (adjust branch if needed)
 6. Update subghz: `git archive upstream-subghz/main:subghz | tar -x -C BruceSubghz`
 7. Review: `git status` then `git diff` if desired.
 8. Commit locally: `git add ...` then `git commit -m "Sync from upstreams"`.
@@ -35,7 +35,7 @@ If you want to review changes before applying:
 - Portals: `git archive upstream-main/main:sd_files/portals | tar -x -C tmp-portals` then `git diff --no-index tmp-portals BruceEvilPortals`
 - esp32: `git archive upstream-main/main sd_files/esp32_serial_navigator.html | tar -x -C tmp-root` then `git diff --no-index tmp-root/esp32_serial_navigator.html esp32_serial_navigator.html`
 - NFC: `git archive upstream-main/main:sd_files/nfc | tar -x -C tmp-nfc` then `git diff --no-index tmp-nfc BruceRFID`
-- IR: `git archive upstream-ir/main | tar -x -C tmp-ir` then `git diff --no-index tmp-ir BruceIR`
+- IR: `git archive upstream-ir/main --exclude=_Converted/** --exclude=.github/** --exclude=README.md --exclude=LICENSE | tar -x -C tmp-ir` then `git diff --no-index tmp-ir BruceIR`
 - Subghz: `git archive upstream-subghz/main:subghz | tar -x -C tmp-subghz` then `git diff --no-index tmp-subghz BruceSubghz`
 
 ## Notes and gotchas
