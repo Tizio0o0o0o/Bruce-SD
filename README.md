@@ -25,7 +25,7 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 5. Update IR (skip extras): `git archive upstream-ir/main | tar -x --exclude=_Converted_ --exclude=.github --exclude=README.md --exclude=LICENSE -C BruceIR` (adjust branch if needed)
 6. Merge BruceIR ignore/attributes into root (then delete extras)
 
-   ```
+   ```powershell
    @(".gitignore",".gitattributes") | ForEach-Object {
       $src="BruceIR/$_"; $dst=$_; $tag="# from upstream-ir ($dst)";
       if (Test-Path $src) {
