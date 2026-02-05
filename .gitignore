@@ -1,0 +1,8 @@
+bruce.conf
+brucePins.conf
+BruceEvilCreds/
+*.csv
+*.rfid
+*.sub
+*.ir
+keys.conf
