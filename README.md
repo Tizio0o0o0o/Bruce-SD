@@ -23,10 +23,28 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 3. Update esp32 navigator: `git archive upstream-main/main sd_files/esp32_serial_navigator.html | tar -x --strip-components=1 -C .`
 4. Update NFC: `git archive upstream-main/main:sd_files/nfc | tar -x -C BruceRFID`
 5. Update IR (skip extras): `git archive upstream-ir/main | tar -x --exclude=_Converted_ --exclude=.github --exclude=README.md --exclude=LICENSE -C BruceIR` (adjust branch if needed)
-6. Update subghz: `git archive upstream-subghz/main:subghz | tar -x -C BruceSubghz`
-7. Review: `git status` then `git diff` if desired.
-8. Commit locally: `git add ...` then `git commit -m "Sync from upstreams"`.
-9. (Optional) Push to your private origin: `git push`.
+6. Merge BruceIR ignore/attributes into root (then delete extras)
+
+   ```
+   @(".gitignore",".gitattributes") | ForEach-Object {
+      $src="BruceIR/$_"; $dst=$_; $tag="# from upstream-ir ($dst)";
+      if (Test-Path $src) {
+         $have=Get-Content $dst -ErrorAction SilentlyContinue;
+         $missing=Get-Content $src | Where-Object { $_ -and ($_ -notin $have) };
+         if ($missing) { Add-Content $dst ""; Add-Content $dst $tag; $missing | Add-Content $dst; Write-Host "Appended $($missing.Count) entries to $dst" } else { Write-Host "No new entries for $dst" };
+         Remove-Item $src
+      }
+   }
+   ```
+
+7. Update subghz: `git archive upstream-subghz/main:subghz | tar -x -C BruceSubghz`
+8. Review: `git status` then `git diff` if desired.
+
+- Branch names: if upstream uses a different branch than `main`, swap it in the commands.
+- Secrets: `.gitignore` should exclude `BruceEvilCreds`, configs, and any sensitive files. Do not push secrets to any public remote.
+- `git archive` options must come before the tree-ish (`upstream-ir/main`), otherwise Git treats them as paths.
+
+This appends only missing entries (with a one-time tag) and deletes the BruceIR copies afterward. 8. Commit locally: `git add ...` then `git commit -m "Sync from upstreams"`. 9. (Optional) Push to your private origin: `git push`.
 
 ## Notes and gotchas
 
@@ -36,4 +54,4 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 
 ## Copy to SD card
 
-After syncing and committing, copy the repo contents to the SD card (excluding `.git` and any temp folders). On Windows you can use Explorer.
+After syncing and committing, copy the repo contents to the SD card (excluding `.git`).

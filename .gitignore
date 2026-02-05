@@ -2,7 +2,7 @@ bruce.conf
 BruceEvilCreds/
 keys.conf
 
-# from IR
+# from upstream-ir (.gitignore)
 .DS_Store
 *.ffs_db
 .vscode/
