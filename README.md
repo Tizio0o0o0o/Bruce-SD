@@ -9,9 +9,10 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
    - `git remote add upstream-ir https://github.com/Lucaslhm/Flipper-IRDB.git`
    - `git remote add upstream-subghz https://github.com/Zero-Sploit/FlipperZero-Subghz-DB.git`
    - `git remote add upstream-main https://github.com/BruceDevices/firmware.git`
-3. Make an initial snapshot (local only): `git add .` then `git commit -m "Initial private snapshot"`.
-4. (Optional) Add a private origin and push: `git remote add origin <your-private-repo-url>` then `git push -u origin main`.
-5. Set remotes
+3. Set `.gitignore` to hide secrets (e.g., `BruceEvilCreds/`, `bruce.conf`, `brucePins.conf`, `*.csv`).
+4. Make an initial snapshot (local only): `git add .` then `git commit -m "Initial private snapshot"`.
+5. (Optional) Add a private origin and push: `git remote add origin <your-private-repo-url>` then `git push -u origin main`.
+6. Set remotes
    - `upstream-ir: https://github.com/Lucaslhm/Flipper-IRDB.git`
    - `upstream-subghz: https://github.com/Zero-Sploit/FlipperZero-Subghz-DB.git`
    - `upstream-main: https://github.com/BruceDevices/firmware.git (use sd_files paths)`
@@ -20,7 +21,7 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 
 1. Fetch all: `git fetch --all --prune`
 2. Update portals: `git archive upstream-main/main:sd_files/portals | tar -x -C BruceEvilPortals`
-3. Update esp32 navigator: `git archive upstream-main/main:sd_files/esp32_serial_navigator.html | tar -x -C .`
+3. Update esp32 navigator: `git archive upstream-main/main sd_files/esp32_serial_navigator.html | tar -x -C .`
 4. Update NFC: `git archive upstream-main/main:sd_files/nfc | tar -x -C BruceRFID`
 5. Update IR: `git archive upstream-ir/main | tar -x -C BruceIR` (adjust branch if needed)
 6. Update subghz: `git archive upstream-subghz/main:subghz | tar -x -C BruceSubghz`
@@ -33,7 +34,7 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
 If you want to review changes before applying:
 
 - Portals: `git archive upstream-main/main:sd_files/portals | tar -x -C tmp-portals` then `git diff --no-index tmp-portals BruceEvilPortals`
-- esp32: `git archive upstream-main/main:sd_files/esp32_serial_navigator.html | tar -x -C tmp-root` then `git diff --no-index tmp-root/esp32_serial_navigator.html esp32_serial_navigator.html`
+- esp32: `git archive upstream-main/main sd_files/esp32_serial_navigator.html | tar -x -C tmp-root` then `git diff --no-index tmp-root/esp32_serial_navigator.html esp32_serial_navigator.html`
 - NFC: `git archive upstream-main/main:sd_files/nfc | tar -x -C tmp-nfc` then `git diff --no-index tmp-nfc BruceRFID`
 - IR: `git archive upstream-ir/main | tar -x -C tmp-ir` then `git diff --no-index tmp-ir BruceIR`
 - Subghz: `git archive upstream-subghz/main:subghz | tar -x -C tmp-subghz` then `git diff --no-index tmp-subghz BruceSubghz`
