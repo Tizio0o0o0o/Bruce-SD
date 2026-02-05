@@ -9,10 +9,9 @@ This repo is your private mirror of the SD card. It pulls only what you want fro
    - `git remote add upstream-ir https://github.com/Lucaslhm/Flipper-IRDB.git`
    - `git remote add upstream-subghz https://github.com/Zero-Sploit/FlipperZero-Subghz-DB.git`
    - `git remote add upstream-main https://github.com/BruceDevices/firmware.git`
-3. Set `.gitignore` to hide secrets (e.g., `BruceEvilCreds/`, `bruce.conf`, `brucePins.conf`, `*.csv`).
-4. Make an initial snapshot (local only): `git add .` then `git commit -m "Initial private snapshot"`.
-5. (Optional) Add a private origin and push: `git remote add origin <your-private-repo-url>` then `git push -u origin main`.
-6. Set remotes
+3. Make an initial snapshot (local only): `git add .` then `git commit -m "Initial private snapshot"`.
+4. (Optional) Add a private origin and push: `git remote add origin <your-private-repo-url>` then `git push -u origin main`.
+5. Set remotes
    - `upstream-ir: https://github.com/Lucaslhm/Flipper-IRDB.git`
    - `upstream-subghz: https://github.com/Zero-Sploit/FlipperZero-Subghz-DB.git`
    - `upstream-main: https://github.com/BruceDevices/firmware.git (use sd_files paths)`
